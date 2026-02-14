@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Divya 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg,#ff9ecf,#ffcce6);
+  overflow: hidden;
+  font-family: Arial;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+h1 {
+  color: white;
+  padding: 20px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  margin: 10px;
+}
+
+#yes {
+  background: #ff3366;
+  color: white;
+}
+
+#no {
+  background: gray;
+  color: white;
+}
+
+#emojis {
+  font-size: 28px;
+  margin-top: 10px;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="question"></h1>
+<div>
+  <button id="yes">Yes 💖</button>
+  <button id="no">No 😢</button>
+</div>
+<div id="emojis"></div>
+
+<script>
+
+const questions = [
+"Divya, do you know how special you are to me? 🥺",
+"Do you smile when you see my name? 😊",
+"Can I be the reason for your happiness? 💕",
+"Will you go on cute little dates with me? 🌸",
+"Can I annoy you daily with love? 😜",
+"Will you share your chocolates with me? 🍫",
+"Can I hold your hand when you feel low? 🤝",
+"Will you let me care for you always? 💖",
+"Can we grow together slowly and beautifully? 🌹",
+"Finally… will you be my Valentine? 💘"
+];
+
+let current = 0;
+let sadCount = 0;
+
+const questionEl = document.getElementById("question");
+const emojisEl = document.getElementById("emojis");
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+
+questionEl.innerText = questions[current];
+
+yesBtn.onclick = function() {
+  sadCount = 0;
+  emojisEl.innerHTML = "";
+
+  current++;
+
+  if(current < questions.length){
+    questionEl.innerText = questions[current];
+  } else {
+    questionEl.innerHTML = "YAYYY Divya said YES to everything 😭💖<br>Best day ever!!! 🎉💕";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+  }
+};
+
+noBtn.onclick = function() {
+  sadCount++;
+  emojisEl.innerHTML += " 😢💔";
+  questionEl.innerText = questions[current] + " 🥺 (Are you sure?)";
+};
+
+/* Floating hearts */
+setInterval(function() {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+
+}, 500);
+
+</script>
+
+</body>
+</html>
